@@ -27,7 +27,7 @@ interface Props {
  * not doing.
  */
 export function SiteTile({ url, title, size = 44, radius }: Props) {
-  const { settings } = useSettings();
+  const { settings, ready } = useSettings();
   const host = hostOf(url);
   const cachedSrc = faviconUrl(url, settings.grants.favicon, size >= 32 ? 64 : 32);
 
@@ -40,7 +40,10 @@ export function SiteTile({ url, title, size = 44, radius }: Props) {
     setFailed(false);
     setLoaded(false);
     setFull(false);
-    if (!settings.siteIconsFromSite || !host) return;
+    // Wait for stored settings. Until they arrive the defaults are in force,
+    // and acting on those would fire a request for every tile before a user
+    // who switched this off has had any say in it.
+    if (!ready || !settings.siteIconsFromSite || !host) return;
 
     // Cancellation is per-effect, not per-component. A tile is reused when the
     // list is reordered or edited, so a probe started for the previous host can
@@ -53,7 +56,7 @@ export function SiteTile({ url, title, size = 44, radius }: Props) {
     return () => {
       current = false;
     };
-  }, [host, settings.siteIconsFromSite]);
+  }, [host, ready, settings.siteIconsFromSite]);
 
   const src = failed ? cachedSrc : (remote ?? cachedSrc);
   const letter = (title?.trim() || host).replace(/^(www\.)?/, '').charAt(0).toUpperCase();

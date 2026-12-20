@@ -83,13 +83,19 @@ looked washed out for exactly this reason.
 
 ## Wallpapers
 
-Fourteen originals, written as data rather than drawn: a `Recipe` is a base
+Thirty-one originals, twenty-three gradients and eight solids, written as data
+rather than drawn: a `Recipe` is a base
 ramp, a set of radial `Lobe`s and an optional `Sweep`, the long soft arc of light
 that gives the macOS Sonoma and Sequoia wallpapers their signature. `toCss()`
 composites sweep over lobes over ramp.
 
 Nothing is hotlinked and no copyrighted image ships. Uploaded images go to
 IndexedDB, never to a server.
+
+They are grouped by what they are for rather than by hue: **Aurora** for deep
+saturated night skies, **Horizon** for landscape light, **Bloom** for pale
+pastels that keep dark text legible, **Graphite** for near-monochrome work
+backdrops, and **Solid** for flat fills.
 
 Each recipe also declares a `tone` and an `accent`:
 

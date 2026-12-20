@@ -45,7 +45,7 @@ glass intensity, background blur, motion, dock, wallpaper and widget visibility,
 all live.
 
 **Settings.** A full System-Settings-style window: appearance, accent, material,
-motion, typography, wallpapers (including your own images), widgets, search,
+motion, typography, thirty-one wallpapers (or your own images), widgets, search,
 shortcuts, clock and date, privacy, and a reset.
 
 **Side panel.** Bookmarks, a reading list that can save the current tab, notes

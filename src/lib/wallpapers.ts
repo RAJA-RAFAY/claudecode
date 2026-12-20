@@ -13,7 +13,7 @@
 export interface Wallpaper {
   id: string;
   name: string;
-  group: 'Aurora' | 'Horizon' | 'Graphite' | 'Solid';
+  group: 'Aurora' | 'Horizon' | 'Bloom' | 'Graphite' | 'Solid';
   /** Which UI tone the backdrop asks for, read by "match the wallpaper". */
   tone: 'light' | 'dark';
   accent: number;
@@ -230,10 +230,215 @@ const PRESETS: Preset[] = [
       ],
     },
   },
+  {
+    id: 'northern-light',
+    name: 'Northern Light',
+    group: 'Aurora',
+    tone: 'dark',
+    accent: 156,
+    recipe: {
+      ramp: 'linear-gradient(168deg, #03091c 0%, #072a44 32%, #0c4a5e 62%, #14717a 100%)',
+      sweep: { alpha: 0.24, x: '66%', y: '-16%', size: '132% 94%' },
+      lobes: [
+        // Two ribbons rather than one. A single band reads as a smudge at
+        // thumbnail size; crossing a bright green one with a cooler, lower
+        // one is what makes it legible as an aurora.
+        { colour: [88, 255, 190], alpha: 0.6, x: '30%', y: '24%', size: '104% 38%' },
+        { colour: [96, 226, 255], alpha: 0.4, x: '72%', y: '44%', size: '88% 32%' },
+        { colour: [148, 130, 255], alpha: 0.3, x: '88%', y: '66%', size: '72% 46%' },
+        { colour: [2, 6, 18], alpha: 0.72, x: '50%', y: '112%', size: '124% 58%' },
+      ],
+    },
+  },
+  {
+    id: 'nebula',
+    name: 'Nebula',
+    group: 'Aurora',
+    tone: 'dark',
+    accent: 282,
+    recipe: {
+      ramp: 'linear-gradient(152deg, #0a0420 0%, #2a0d4e 34%, #5c1a74 64%, #a8387f 100%)',
+      sweep: { alpha: 0.26, x: '80%', y: '-8%', size: '124% 88%' },
+      lobes: [
+        { colour: [196, 96, 255], alpha: 0.44, x: '22%', y: '72%', size: '88% 70%' },
+        { colour: [255, 128, 170], alpha: 0.3, x: '88%', y: '88%', size: '66% 56%' },
+        { colour: [6, 2, 20], alpha: 0.66, x: '4%', y: '4%', size: '62% 52%' },
+      ],
+    },
+  },
+  {
+    id: 'glacier',
+    name: 'Glacier',
+    group: 'Aurora',
+    tone: 'light',
+    accent: 190,
+    recipe: {
+      ramp: 'linear-gradient(166deg, #f2fbff 0%, #c3eaf6 32%, #86cfe6 64%, #4ea7cc 100%)',
+      sweep: { alpha: 0.82, x: '26%', y: '-12%', size: '120% 88%' },
+      lobes: [
+        { colour: [120, 206, 230], alpha: 0.46, x: '88%', y: '84%', size: '76% 62%' },
+        { colour: [255, 255, 255], alpha: 0.5, x: '48%', y: '36%', size: '64% 48%' },
+      ],
+    },
+  },
+  {
+    id: 'desert-dusk',
+    name: 'Desert Dusk',
+    group: 'Horizon',
+    tone: 'dark',
+    accent: 20,
+    recipe: {
+      ramp: 'linear-gradient(164deg, #1b0c22 0%, #4a1630 26%, #933a3c 56%, #d97a42 82%, #f6c178 100%)',
+      sweep: { alpha: 0.26, x: '78%', y: '104%', size: '124% 78%' },
+      lobes: [
+        { colour: [86, 26, 70], alpha: 0.48, x: '8%', y: '10%', size: '82% 62%' },
+        { colour: [255, 198, 128], alpha: 0.36, x: '86%', y: '96%', size: '72% 52%' },
+      ],
+    },
+  },
+  {
+    id: 'coastal-fog',
+    name: 'Coastal Fog',
+    group: 'Horizon',
+    tone: 'light',
+    accent: 198,
+    recipe: {
+      ramp: 'linear-gradient(172deg, #f7fafb 0%, #dde8ed 34%, #c0d2db 66%, #9fb4c2 100%)',
+      sweep: { alpha: 0.86, x: '32%', y: '-8%', size: '116% 84%' },
+      lobes: [
+        { colour: [168, 196, 212], alpha: 0.4, x: '86%', y: '88%', size: '70% 58%' },
+        { colour: [255, 248, 236], alpha: 0.44, x: '20%', y: '52%', size: '70% 54%' },
+      ],
+    },
+  },
+  {
+    id: 'blossom',
+    name: 'Blossom',
+    group: 'Horizon',
+    tone: 'light',
+    accent: 338,
+    recipe: {
+      ramp: 'linear-gradient(162deg, #fff4f7 0%, #fcd9e6 34%, #f3b4cf 66%, #d98fb8 100%)',
+      sweep: { alpha: 0.8, x: '24%', y: '-10%', size: '118% 86%' },
+      lobes: [
+        { colour: [255, 190, 170], alpha: 0.42, x: '90%', y: '18%', size: '68% 56%' },
+        { colour: [196, 142, 220], alpha: 0.3, x: '12%', y: '94%', size: '72% 56%' },
+      ],
+    },
+  },
+  {
+    id: 'steel',
+    name: 'Steel',
+    group: 'Graphite',
+    tone: 'dark',
+    accent: 206,
+    recipe: {
+      ramp: 'linear-gradient(162deg, #080b10 0%, #121923 44%, #1d2733 72%, #2b3845 100%)',
+      sweep: { alpha: 0.16, x: '76%', y: '-6%', size: '112% 80%' },
+      lobes: [
+        { colour: [96, 162, 214], alpha: 0.26, x: '84%', y: '22%', size: '72% 56%' },
+        { colour: [40, 58, 80], alpha: 0.34, x: '8%', y: '88%', size: '76% 62%' },
+      ],
+    },
+  },
+  {
+    id: 'moss',
+    name: 'Moss',
+    group: 'Graphite',
+    tone: 'dark',
+    accent: 142,
+    recipe: {
+      ramp: 'linear-gradient(158deg, #060d0a 0%, #0f1d16 42%, #1a2d22 72%, #2a4332 100%)',
+      sweep: { alpha: 0.12, x: '80%', y: '-4%', size: '108% 78%' },
+      lobes: [
+        { colour: [110, 196, 142], alpha: 0.26, x: '78%', y: '18%', size: '74% 58%' },
+        { colour: [196, 170, 96], alpha: 0.16, x: '14%', y: '90%', size: '70% 56%' },
+      ],
+    },
+  },
+  {
+    id: 'oxide',
+    name: 'Oxide',
+    group: 'Graphite',
+    tone: 'dark',
+    accent: 14,
+    recipe: {
+      ramp: 'linear-gradient(166deg, #0b0807 0%, #1a1110 44%, #2c1a16 74%, #43251c 100%)',
+      sweep: { alpha: 0.1, x: '22%', y: '-4%', size: '104% 76%' },
+      lobes: [
+        { colour: [222, 110, 64], alpha: 0.28, x: '82%', y: '84%', size: '74% 60%' },
+        { colour: [70, 58, 120], alpha: 0.2, x: '14%', y: '14%', size: '72% 56%' },
+      ],
+    },
+  },
+  {
+    id: 'peony',
+    name: 'Peony',
+    group: 'Bloom',
+    tone: 'light',
+    accent: 318,
+    recipe: {
+      ramp: 'linear-gradient(158deg, #fff6fb 0%, #f7dced 32%, #e9bcdf 64%, #c79ad8 100%)',
+      sweep: { alpha: 0.78, x: '26%', y: '-10%', size: '118% 86%' },
+      lobes: [
+        { colour: [255, 206, 196], alpha: 0.44, x: '88%', y: '20%', size: '70% 58%' },
+        { colour: [150, 160, 240], alpha: 0.28, x: '10%', y: '92%', size: '74% 58%' },
+      ],
+    },
+  },
+  {
+    id: 'sorbet',
+    name: 'Sorbet',
+    group: 'Bloom',
+    tone: 'light',
+    accent: 44,
+    recipe: {
+      ramp: 'linear-gradient(160deg, #fffaf0 0%, #ffe6c4 32%, #ffc9b0 64%, #f3a2ab 100%)',
+      sweep: { alpha: 0.8, x: '22%', y: '-8%', size: '116% 84%' },
+      lobes: [
+        { colour: [168, 216, 222], alpha: 0.34, x: '90%', y: '86%', size: '70% 58%' },
+        { colour: [255, 214, 150], alpha: 0.4, x: '18%', y: '46%', size: '66% 52%' },
+      ],
+    },
+  },
+  {
+    id: 'seafoam',
+    name: 'Seafoam',
+    group: 'Bloom',
+    tone: 'light',
+    accent: 168,
+    recipe: {
+      ramp: 'linear-gradient(168deg, #f4fffb 0%, #d2f3e7 34%, #a9e1d4 66%, #7cc0bd 100%)',
+      sweep: { alpha: 0.82, x: '28%', y: '-10%', size: '116% 84%' },
+      lobes: [
+        { colour: [148, 214, 236], alpha: 0.38, x: '88%', y: '84%', size: '72% 58%' },
+        { colour: [255, 250, 220], alpha: 0.4, x: '22%', y: '26%', size: '66% 52%' },
+      ],
+    },
+  },
+  {
+    id: 'lavender-haze',
+    name: 'Lavender Haze',
+    group: 'Bloom',
+    tone: 'light',
+    accent: 262,
+    recipe: {
+      ramp: 'linear-gradient(164deg, #f8f6ff 0%, #e2dcfb 34%, #c9c0f2 66%, #a79fe0 100%)',
+      sweep: { alpha: 0.8, x: '24%', y: '-10%', size: '118% 86%' },
+      lobes: [
+        { colour: [196, 214, 255], alpha: 0.42, x: '86%', y: '24%', size: '70% 56%' },
+        { colour: [240, 190, 224], alpha: 0.32, x: '14%', y: '92%', size: '72% 58%' },
+      ],
+    },
+  },
   { id: 'solid-ink', name: 'Ink', group: 'Solid', tone: 'dark', accent: 220, solid: '#0b0d13' },
   { id: 'solid-slate', name: 'Slate', group: 'Solid', tone: 'dark', accent: 215, solid: '#1d2129' },
   { id: 'solid-paper', name: 'Paper', group: 'Solid', tone: 'light', accent: 212, solid: '#eef0f4' },
   { id: 'solid-bone', name: 'Bone', group: 'Solid', tone: 'light', accent: 30, solid: '#f6f1e9' },
+  { id: 'solid-espresso', name: 'Espresso', group: 'Solid', tone: 'dark', accent: 24, solid: '#17110e' },
+  { id: 'solid-pine', name: 'Pine', group: 'Solid', tone: 'dark', accent: 150, solid: '#0f1a16' },
+  { id: 'solid-sage', name: 'Sage', group: 'Solid', tone: 'light', accent: 140, solid: '#eaf0e9' },
+  { id: 'solid-mist', name: 'Mist', group: 'Solid', tone: 'light', accent: 200, solid: '#e9eef3' },
 ];
 
 export const WALLPAPERS: Wallpaper[] = PRESETS.map(({ recipe, solid, ...rest }) => ({
@@ -246,4 +451,4 @@ export const DEFAULT_WALLPAPER = 'tahoe-dawn';
 export const wallpaperById = (id: string): Wallpaper =>
   WALLPAPERS.find((w) => w.id === id) ?? WALLPAPERS[0];
 
-export const WALLPAPER_GROUPS = ['Aurora', 'Horizon', 'Graphite', 'Solid'] as const;
+export const WALLPAPER_GROUPS = ['Aurora', 'Horizon', 'Bloom', 'Graphite', 'Solid'] as const;
