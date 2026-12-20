@@ -66,9 +66,27 @@ shared with the Notes widget, history search and top sites.
 </tr>
 </table>
 
+## Download
+
+Ready-to-load builds, no clone and no Node needed:
+
+| Browser | Download |
+| --- | --- |
+| Chrome, Brave, Opera, Edge, Vivaldi, Arc | [glassos-chrome.zip](https://github.com/RAJA-RAFAY/claudecode/raw/claude/dreamy-knuth-r0zdb1/release/glassos-chrome.zip) |
+| Firefox | [glassos-firefox.zip](https://github.com/RAJA-RAFAY/claudecode/raw/claude/dreamy-knuth-r0zdb1/release/glassos-firefox.zip) |
+
+Unzip, then follow [Install](#install) below. Keep the unzipped folder somewhere
+permanent: an unpacked extension runs from the folder you point the browser at,
+so moving or deleting it disables the extension.
+
 ## Install
 
-### From a build
+### From a download
+
+Skip to [Load it, Chromium](#load-it-chromium-chrome-brave-opera-edge) or
+[Load it, Firefox](#load-it-firefox). The downloads above are already built.
+
+### From source
 
 ```bash
 npm install
