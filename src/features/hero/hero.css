@@ -1,0 +1,42 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  user-select: none;
+}
+.hero-time {
+  font-size: clamp(54px, 7.4vw, 92px);
+  font-weight: 250;            /* SF Pro Display Thin, the macOS clock weight */
+  letter-spacing: -0.03em;
+  line-height: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 0.12em;
+}
+.hero-meridiem {
+  font-size: 0.3em;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.hero-date {
+  margin-block-start: var(--s-2);
+  font-size: var(--fs-17);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tr-title);
+  opacity: 0.88;
+}
+.hero-greeting {
+  font-size: var(--fs-15);
+  font-weight: var(--fw-regular);
+  opacity: 0.66;
+  margin-block-start: 1px;
+}
+@media (max-height: 620px) {
+  .hero-time { font-size: clamp(40px, 5.2vw, 58px); }
+  .hero-date { font-size: var(--fs-14); margin-block-start: var(--s-1); }
+  .hero-greeting { display: none; }
+}

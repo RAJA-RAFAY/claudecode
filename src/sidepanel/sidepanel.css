@@ -1,0 +1,99 @@
+.sp {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  block-size: 100vh;
+  color: var(--text-1);
+  /* The panel is narrow and text-dense, so it carries more material than the
+     new tab does: the wallpaper stays visible but never competes with a list
+     of links. */
+  background: rgba(var(--g-tint), calc(0.62 * var(--gos-glass)));
+  backdrop-filter: blur(calc(34px * var(--gos-blur))) saturate(var(--g-sat));
+  -webkit-backdrop-filter: blur(calc(34px * var(--gos-blur))) saturate(var(--g-sat));
+}
+
+.sp-head {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  flex: none;
+  padding: var(--s-2);
+  border-radius: 0;
+  background: rgba(var(--g-tint), calc(0.4 * var(--gos-glass)));
+  backdrop-filter: blur(calc(24px * var(--gos-blur))) saturate(var(--g-sat));
+  -webkit-backdrop-filter: blur(calc(24px * var(--gos-blur))) saturate(var(--g-sat));
+  box-shadow: inset 0 -0.5px 0 var(--sep);
+}
+.sp-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+.sp-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 7px 2px;
+  border-radius: var(--r-sm);
+  font-size: 10px;
+  font-weight: var(--fw-medium);
+  color: var(--text-2);
+  transition: color var(--t-fast) var(--ease-out);
+}
+.sp-tab.is-active { color: var(--accent-contrast); }
+.sp-tab:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-ring); }
+.sp-tab-thumb {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--r-sm);
+  background: var(--accent);
+}
+.sp-tab-label { line-height: 1; }
+.sp-tab > svg, .sp-tab > span:not(.sp-tab-thumb) { position: relative; z-index: 1; }
+
+.sp-body { flex: 1; padding: var(--s-3); display: flex; flex-direction: column; }
+.sp-search { margin-block-end: var(--s-2); }
+.sp-save { margin-block-end: var(--s-2); justify-content: flex-start; }
+.sp-empty { padding: var(--s-6) var(--s-3); text-align: center; font-size: var(--fs-12); color: var(--text-3); }
+
+.sp-list { display: flex; flex-direction: column; gap: 1px; }
+.sp-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 7px;
+  border-radius: var(--r-sm);
+  transition: background-color var(--t-fast) var(--ease-out);
+}
+.sp-row:hover { background: var(--fill-1); }
+.sp-row:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-ring); }
+.sp-row--flush { flex: 1; min-inline-size: 0; padding-inline: 0; }
+.sp-row-text { display: flex; flex-direction: column; min-inline-size: 0; flex: 1; }
+.sp-row-title { font-size: var(--fs-13); font-weight: var(--fw-medium); }
+.sp-row-title.is-done { color: var(--text-3); text-decoration: line-through; }
+.sp-row-host { font-size: var(--fs-11); color: var(--text-3); }
+
+.sp-reading { display: flex; align-items: center; gap: var(--s-2); padding-inline: 7px; }
+.sp-reading .iconbtn { opacity: 0; }
+.sp-reading:hover .iconbtn, .sp-reading .iconbtn:focus-visible { opacity: 1; }
+
+.sp-notes { display: flex; flex-direction: column; gap: var(--s-2); }
+.sp-note { padding: var(--s-3); border-radius: var(--r-md); display: flex; flex-direction: column; gap: var(--s-1); }
+.sp-note textarea {
+  min-block-size: 68px;
+  resize: vertical;
+  font-size: var(--fs-13);
+  line-height: 1.5;
+  color: var(--text-1);
+}
+.sp-note textarea::placeholder { color: var(--text-3); }
+.sp-note-foot { display: flex; align-items: center; justify-content: space-between; }
+.sp-hint {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-block-start: auto;
+  padding-block-start: var(--s-3);
+  font-size: var(--fs-11);
+  color: var(--text-3);
+}

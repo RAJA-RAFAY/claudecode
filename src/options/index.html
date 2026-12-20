@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GlassOS Settings</title>
+    <style>
+      /* Paints before any CSS or JS loads, so there is no flash of the wrong
+         background while the stored settings are read. */
+      html, body { margin: 0; background: #0c0d12; }
+      html[data-theme='light'], html[data-theme='light'] body { background: #eef0f4; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

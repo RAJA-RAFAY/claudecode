@@ -1,0 +1,30 @@
+{
+  "name": "glassos",
+  "private": true,
+  "version": "1.0.0",
+  "description": "GlassOS, a macOS-inspired Liquid Glass environment for Chromium browsers and Firefox.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:chrome && npm run build:firefox",
+    "build:chrome": "tsc --noEmit && vite build --outDir dist/chrome && node scripts/finalize.mjs chrome",
+    "build:firefox": "vite build --outDir dist/firefox && node scripts/finalize.mjs firefox",
+    "icons": "node scripts/make-icons.mjs",
+    "typecheck": "tsc --noEmit",
+    "zip": "node scripts/zip.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.456.0",
+    "motion": "^11.15.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3"
+  }
+}

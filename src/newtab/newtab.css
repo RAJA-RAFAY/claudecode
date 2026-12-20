@@ -1,0 +1,109 @@
+/* =============================================================================
+   New tab layout
+   ========================================================================== */
+.nt {
+  position: relative;
+  z-index: 1;
+  min-block-size: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Menu bar ---------------------------------------------------------- */
+.menubar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  block-size: 30px;
+  padding-inline: var(--s-4);
+  background: rgba(var(--g-tint), calc(0.3 * var(--gos-glass)));
+  backdrop-filter: blur(calc(22px * var(--gos-blur))) saturate(160%);
+  -webkit-backdrop-filter: blur(calc(22px * var(--gos-blur))) saturate(160%);
+  box-shadow: inset 0 -0.5px 0 var(--sep);
+  color: var(--text-1);
+  user-select: none;
+  flex: none;
+}
+.menubar-left { display: flex; align-items: center; gap: var(--s-4); }
+.menubar-brand { font-size: var(--fs-13); font-weight: var(--fw-bold); letter-spacing: var(--tr-body); }
+.menubar-item { font-size: var(--fs-13); color: var(--text-2); }
+.menubar-right { margin-inline-start: auto; display: flex; align-items: center; gap: 2px; }
+.menubar-btn {
+  display: grid;
+  place-items: center;
+  inline-size: 26px;
+  block-size: 22px;
+  border-radius: var(--r-xs);
+  color: var(--text-2);
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+.menubar-btn:hover { background: var(--fill-2); color: var(--text-1); }
+.menubar-btn[data-active='true'] { background: var(--accent); color: var(--accent-contrast); }
+.menubar-btn:focus-visible { outline: none; box-shadow: 0 0 0 2.5px var(--accent-ring); }
+.menubar-clock {
+  margin-inline-start: var(--s-3);
+  font-size: var(--fs-12);
+  font-weight: var(--fw-medium);
+  color: var(--text-1);
+}
+@media (max-width: 720px) {
+  .menubar-item { display: none; }
+}
+
+/* ---- Stage ------------------------------------------------------------- */
+.nt-stage {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+  align-items: start;
+  gap: var(--s-12);
+  inline-size: min(1340px, 100%);
+  margin-inline: auto;
+  padding: clamp(var(--s-6), 6vh, 72px) var(--s-8) 110px;
+}
+.nt-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-8);
+  /* Sits a little above true centre, the way a macOS desktop composition
+     does, rather than floating in the exact middle of the column. */
+  min-block-size: min(62vh, 620px);
+  padding-block-start: clamp(0px, 3vh, 36px);
+}
+.nt-aside { display: flex; flex-direction: column; gap: var(--s-4); }
+
+/* Single column once the rail no longer earns its space. */
+@media (max-width: 1180px) {
+  .nt-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-8);
+    inline-size: min(680px, 100%);
+    padding-inline: var(--s-5);
+  }
+  .nt-main { padding-block-start: clamp(0px, 3vh, 28px); }
+}
+@media (max-width: 520px) {
+  .nt-stage { padding-inline: var(--s-4); }
+  .sc-grid { grid-template-columns: repeat(auto-fit, 74px); }
+}
+
+/* ---- First-run hint ---------------------------------------------------- */
+.nt-hint {
+  position: fixed;
+  inset-block-end: 86px;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: 9px var(--s-3) 9px var(--s-4);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-12);
+  color: var(--text-1);
+}

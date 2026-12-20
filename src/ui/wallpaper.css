@@ -1,0 +1,30 @@
+.wp {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* Oversized so blur and drift never reveal an edge. */
+.wp-layer,
+.wp-drift,
+.wp-dim,
+.wp-vignette {
+  position: absolute;
+  inset: -8%;
+  will-change: transform, opacity;
+}
+.wp-layer { background-size: cover; background-position: center; }
+/* A pair of very soft lobes crawling across the backdrop. This is what the
+   glass picks up and refracts, and it is what stops a static gradient from
+   looking like a flat JPEG. */
+.wp-drift {
+  background:
+    radial-gradient(42% 38% at 28% 32%, rgba(255, 255, 255, 0.14), transparent 70%),
+    radial-gradient(38% 34% at 74% 68%, rgba(140, 190, 255, 0.12), transparent 70%);
+  mix-blend-mode: soft-light;
+}
+.wp-dim { background: #000; transition: opacity var(--t-slow) var(--ease-out); }
+.wp-vignette {
+  background: radial-gradient(118% 92% at 50% 42%, transparent 54%, rgba(0, 0, 0, 0.3) 100%);
+}

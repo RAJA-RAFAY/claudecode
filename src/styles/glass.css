@@ -1,0 +1,185 @@
+/* =============================================================================
+   GlassOS: Liquid Glass materials
+   Three hierarchy levels, each built from the same five physical layers:
+
+     1. tint      a translucent body colour that carries the material
+     2. refract   a gradient standing in for light bending through the sheet
+     3. sheen     a moving specular highlight across the top surface
+     4. rim       a hairline inner border, bright at the top, dark at the base
+     5. cast      the shadow the sheet drops onto whatever sits behind it
+
+   Levels differ in opacity, blur radius and shadow depth rather than in
+   construction, which is what keeps the whole interface reading as one
+   material instead of a pile of unrelated blurs.
+   ========================================================================== */
+
+.glass {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--r-lg);
+  background-color: rgba(var(--g-tint), var(--g-tint-a));
+  background-image:
+    /* refract: light entering the top edge and falling away */
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, calc(0.14 * var(--gos-glass))) 0%,
+      rgba(255, 255, 255, 0) 38%,
+      rgba(255, 255, 255, calc(0.04 * var(--gos-glass))) 100%
+    ),
+    /* a faint off-axis warm/cool split, as thick glass disperses light */
+    linear-gradient(
+      118deg,
+      rgba(255, 255, 255, calc(0.1 * var(--gos-glass))) 0%,
+      rgba(255, 255, 255, 0) 42%,
+      rgba(160, 190, 255, calc(0.05 * var(--gos-glass))) 100%
+    );
+  backdrop-filter:
+    blur(calc(30px * var(--gos-blur))) saturate(var(--g-sat))
+    brightness(var(--g-bright));
+  -webkit-backdrop-filter:
+    blur(calc(30px * var(--gos-blur))) saturate(var(--g-sat))
+    brightness(var(--g-bright));
+  box-shadow:
+    inset 0 1px 0 0 var(--g-rim),
+    inset 0 -1px 0 0 var(--g-rim-low),
+    inset 0 0 0 0.5px rgba(255, 255, 255, calc(0.1 * var(--gos-glass))),
+    var(--shadow-3);
+  color: var(--text-1);
+}
+
+/* Specular sheen. A single wide, very low-opacity band laid over the top-left
+   corner, the thing that stops flat blur looking like frosted plastic. */
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(
+      125% 85% at 16% -14%,
+      rgba(255, 255, 255, calc(0.34 * var(--gos-glass))) 0%,
+      rgba(255, 255, 255, calc(0.1 * var(--gos-glass))) 32%,
+      rgba(255, 255, 255, 0) 64%
+    );
+  opacity: 0.95;
+  transition: opacity var(--t-slow) var(--ease-out);
+}
+
+/* Hairline rim drawn as a gradient border so it can be bright on top and
+   dark underneath, the way a real bevelled edge catches light. */
+.glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(
+    170deg,
+    rgba(255, 255, 255, calc(0.5 * var(--gos-glass))) 0%,
+    rgba(255, 255, 255, calc(0.06 * var(--gos-glass))) 32%,
+    rgba(255, 255, 255, 0) 60%,
+    var(--g-shade) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+/* ---- Level 1 · Primary -----------------------------------------------------
+   Search field, dock, the control centre shell: surfaces the eye lands on
+   first. Most opaque, deepest shadow, so text on them is always legible.  */
+.glass--primary {
+  background-color: rgba(var(--g-tint), var(--g-tint-a));
+  backdrop-filter:
+    blur(calc(36px * var(--gos-blur))) saturate(var(--g-sat))
+    brightness(var(--g-bright));
+  -webkit-backdrop-filter:
+    blur(calc(36px * var(--gos-blur))) saturate(var(--g-sat))
+    brightness(var(--g-bright));
+  box-shadow:
+    inset 0 1px 0 0 var(--g-rim),
+    inset 0 -1px 0 0 var(--g-rim-low),
+    var(--shadow-4);
+}
+
+/* ---- Level 2 · Secondary ---------------------------------------------------
+   Widgets, popovers, menus. Lighter, so the wallpaper stays part of the
+   composition behind them.                                               */
+.glass--secondary {
+  background-color: rgba(var(--g-tint), var(--g-tint-a-2));
+  backdrop-filter:
+    blur(calc(26px * var(--gos-blur))) saturate(var(--g-sat))
+    brightness(var(--g-bright));
+  -webkit-backdrop-filter:
+    blur(calc(26px * var(--gos-blur))) saturate(var(--g-sat))
+    brightness(var(--g-bright));
+  box-shadow:
+    inset 0 1px 0 0 var(--g-rim),
+    inset 0 -1px 0 0 var(--g-rim-low),
+    var(--shadow-3);
+}
+
+/* ---- Level 3 · Subtle ------------------------------------------------------
+   Icon buttons, tooltips, chips, inline controls. Barely there; it reads as
+   a change in the surface rather than a new object.                      */
+.glass--subtle {
+  background-color: rgba(var(--g-tint), var(--g-tint-a-3));
+  backdrop-filter:
+    blur(calc(18px * var(--gos-blur))) saturate(150%)
+    brightness(var(--g-bright));
+  -webkit-backdrop-filter:
+    blur(calc(18px * var(--gos-blur))) saturate(150%)
+    brightness(var(--g-bright));
+  box-shadow:
+    inset 0 0.5px 0 0 var(--g-rim),
+    var(--shadow-1);
+}
+.glass--subtle::before { opacity: 0.5; }
+
+/* ---- Modifiers ---------------------------------------------------------- */
+
+/* Interactive glass: lifts and brightens under the pointer, compresses on
+   press. Transform is kept on a child-free element so blur is not re-rasterised
+   more than it has to be. */
+.glass--interactive {
+  cursor: pointer;
+  transition:
+    transform var(--t-fast) var(--ease-out),
+    box-shadow var(--t-base) var(--ease-out),
+    background-color var(--t-base) var(--ease-out);
+}
+.glass--interactive:hover { background-color: rgba(var(--g-tint), calc(var(--g-tint-a) + 0.1)); }
+.glass--interactive:active { transform: scale(0.976); transition-duration: 60ms; }
+.glass--interactive:hover::before { opacity: 1; }
+
+/* Flat: drops the cast shadow, for glass sitting inside other glass. */
+.glass--flat { box-shadow: inset 0 1px 0 0 var(--g-rim), inset 0 -1px 0 0 var(--g-rim-low); }
+
+/* Opaque fallback for stacking contexts where backdrop-filter is disabled. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass,
+  .glass--primary,
+  .glass--secondary,
+  .glass--subtle {
+    background-color: rgba(var(--g-tint), 0.9);
+  }
+}
+
+/* Focus ring, shared by every focusable surface in the product. */
+.focusable:focus-visible,
+.glass:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 1px 0 0 var(--g-rim),
+    0 0 0 3.5px var(--accent-ring),
+    var(--shadow-3);
+}

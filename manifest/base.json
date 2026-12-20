@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "GlassOS: Liquid Glass New Tab",
+  "short_name": "GlassOS",
+  "version": "1.0.0",
+  "description": "A macOS-inspired Liquid Glass environment for your browser: new tab, widgets, search and a control centre.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "optional_permissions": [
+    "topSites",
+    "bookmarks",
+    "history",
+    "favicon"
+  ],
+  "optional_host_permissions": [
+    "https://api.open-meteo.com/*",
+    "https://geocoding-api.open-meteo.com/*",
+    "https://suggestqueries.google.com/*",
+    "https://duckduckgo.com/*",
+    "https://api.bing.com/*"
+  ],
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "GlassOS",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+G"
+      },
+      "description": "Open the GlassOS control centre"
+    }
+  }
+}
