@@ -72,8 +72,8 @@ Ready-to-load builds, no clone and no Node needed:
 
 | Browser | Download |
 | --- | --- |
-| Chrome, Brave, Opera, Edge, Vivaldi, Arc | [glassos-chrome.zip](https://github.com/RAJA-RAFAY/claudecode/raw/claude/dreamy-knuth-r0zdb1/release/glassos-chrome.zip) |
-| Firefox | [glassos-firefox.zip](https://github.com/RAJA-RAFAY/claudecode/raw/claude/dreamy-knuth-r0zdb1/release/glassos-firefox.zip) |
+| Chrome, Brave, Opera, Edge, Vivaldi, Arc | [glassos-chrome.zip](https://github.com/RAJA-RAFAY/claudecode/raw/main/release/glassos-chrome.zip) |
+| Firefox | [glassos-firefox.zip](https://github.com/RAJA-RAFAY/claudecode/raw/main/release/glassos-firefox.zip) |
 
 Unzip, then follow [Install](#install) below. Keep the unzipped folder somewhere
 permanent: an unpacked extension runs from the folder you point the browser at,
