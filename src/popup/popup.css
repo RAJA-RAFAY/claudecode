@@ -30,6 +30,10 @@ body { background: transparent; }
   gap: var(--s-2);
   padding: var(--s-3);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
 }
 .pp-foot {
   display: flex;

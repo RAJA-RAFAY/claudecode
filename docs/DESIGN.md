@@ -136,7 +136,26 @@ behaviour, so the interface stays usable rather than becoming static and broken.
 The dock magnification is driven by motion values and `useTransform`, not React
 state, so dragging the pointer across it costs no re-renders.
 
-## Icons
+## Site icons
+
+A tile that shows a letter reads as a placeholder, so GlassOS asks each site for
+its own icon and prefers `apple-touch-icon.png`, which is 180px and therefore
+still crisp on a retina display. A result of 64px or more is treated as a
+full-bleed app icon and fills the tile; anything smaller is a glyph and sits
+centred at 62%, because stretching a 16px favicon turns it to mush.
+
+The silhouette is a **superellipse mask**, not a `border-radius`. A radius is a
+quarter circle and meets the straight edge with a visible break in curvature;
+the mask in `controls.css` is the continuous curve Apple uses, and at tile size
+that difference is most of why their icons look settled rather than merely
+rounded. A masked element cannot cast an outer `box-shadow`, so the rim is drawn
+inside as a ring and the drop shadow is a `filter`, which also means the shadow
+follows the squircle rather than a rectangle.
+
+The monogram is rendered underneath the image rather than instead of it, so a
+tile is never briefly blank: the letter simply fades out as the icon fades in.
+
+## Interface icons
 
 Lucide only, at a consistent stroke. No emoji in the interface, anywhere. No
 Apple marks, logos or San Francisco glyphs are shipped. The weather glyphs are

@@ -148,10 +148,12 @@ Settings → Privacy.
 | `favicon` | Optional, Chromium only | Real site icons from the browser's own cache |
 | Weather hosts | Optional | Open-Meteo, only once you pick a city |
 | Suggestion host | Optional | Your chosen engine's suggestion feed, only if you turn it on |
+| Site icons | On, switchable off | Each site is asked once for its own icon. No third-party icon service |
 
 There is no content script, so GlassOS runs no code on any page you visit. There
 is no analytics, no telemetry and no server of its own. The only requests it can
-make are the two in that table, and both are yours to switch off. Full detail in
+make are the three in that table, each goes to the site or service it names and
+to no one else, and each is yours to switch off. Full detail in
 [docs/PERMISSIONS.md](docs/PERMISSIONS.md).
 
 ## Limitations

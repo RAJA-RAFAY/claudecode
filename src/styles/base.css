@@ -89,6 +89,10 @@ img, svg { display: block; max-width: 100%; }
 /* ---- Scrollbars: macOS overlay style ----------------------------------- */
 .scroll {
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
   scrollbar-color: var(--text-4) transparent;
 }
@@ -135,4 +139,23 @@ img, svg { display: block; max-width: 100%; }
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+
+/* ---------------------------------------------------------------------------
+   Scrolling
+
+   Scroll surfaces keep their momentum to themselves rather than handing it to
+   the page behind them, and the gutter is reserved so content does not jump
+   sideways the moment a list grows long enough to scroll. Smooth scrolling is
+   switched off wholesale when motion is reduced: a scroll that animates when
+   the user has asked for stillness is the most jarring kind.
+   -------------------------------------------------------------------------*/
+html { scroll-behavior: smooth; }
+
+[data-motion='off'] html,
+[data-motion='off'] *,
+[data-motion='off'] *::before,
+[data-motion='off'] *::after {
+  scroll-behavior: auto !important;
 }

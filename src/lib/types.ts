@@ -114,6 +114,12 @@ export interface Settings {
   worldClocks: WorldClockCity[];
   weather: WeatherSettings;
 
+  /**
+   * Ask each site for its own icon, giving sharp icons even for sites the
+   * browser has never cached. The request reaches that site and no one else.
+   */
+  siteIconsFromSite: boolean;
+
   /** Opt-in; GlassOS never reads history or bookmarks without these. */
   grants: { topSites: boolean; bookmarks: boolean; history: boolean; favicon: boolean };
 }

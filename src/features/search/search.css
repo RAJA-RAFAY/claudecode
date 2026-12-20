@@ -79,6 +79,10 @@
   transform-origin: top center;
   max-block-size: min(52vh, 440px);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
 }
 .search-row {

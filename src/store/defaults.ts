@@ -57,6 +57,8 @@ export const defaultSettings = (): Settings => ({
 
   weather: { enabled: true, unit: 'celsius', place: null },
 
+  siteIconsFromSite: true,
+
   grants: { topSites: false, bookmarks: false, history: false, favicon: false },
 });
 

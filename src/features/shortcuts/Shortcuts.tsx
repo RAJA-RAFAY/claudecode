@@ -24,6 +24,7 @@ export function Shortcuts() {
   const [editing, setEditing] = useState<Shortcut | 'new' | null>(null);
   const dragFrom = useRef<number | null>(null);
   const [dragOver, setDragOver] = useState<number | null>(null);
+  const [dragging, setDragging] = useState<string | null>(null);
 
   if (!settings.shortcutsVisible) return null;
   const items = settings.shortcuts;
@@ -59,10 +60,15 @@ export function Shortcuts() {
             key={s.id}
             variants={riseIn}
             layout
-            className={`sc-cell${dragOver === i ? ' is-over' : ''}`}
+            className={
+              'sc-cell' +
+              (dragOver === i ? ' is-over' : '') +
+              (dragging === s.id ? ' is-dragging' : '')
+            }
             draggable
             onDragStart={(e) => {
               dragFrom.current = i;
+              setDragging(s.id);
               (e as unknown as DragEvent).dataTransfer?.setData('text/plain', s.id);
             }}
             onDragOver={(e) => {
@@ -75,10 +81,12 @@ export function Shortcuts() {
               if (dragFrom.current !== null) move(dragFrom.current, i);
               dragFrom.current = null;
               setDragOver(null);
+              setDragging(null);
             }}
             onDragEnd={() => {
               dragFrom.current = null;
               setDragOver(null);
+              setDragging(null);
             }}
             onContextMenu={(e) => {
               e.preventDefault();

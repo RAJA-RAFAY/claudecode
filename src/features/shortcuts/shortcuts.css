@@ -16,6 +16,16 @@
   transition: transform var(--t-base) var(--ease-out);
 }
 .sc-cell.is-over { transform: translateY(-3px) scale(1.04); }
+
+/* The cell being carried. It lifts off the grid and goes quiet, so the eye
+   follows the gap it leaves rather than the tile under the cursor, which is
+   what makes a macOS reorder readable. */
+.sc-cell.is-dragging {
+  opacity: 0.42;
+  transform: scale(0.94);
+  filter: saturate(0.6);
+}
+.sc-cell.is-dragging .sc-link { box-shadow: none; }
 .sc-cell.is-over .sc-link { box-shadow: 0 0 0 2px var(--accent-ring), var(--shadow-2); }
 
 .sc-link {

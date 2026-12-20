@@ -2,7 +2,7 @@
    Persistence
    `chrome.storage.local` inside the extension, `localStorage` on the open web
    (so the dev server behaves), and IndexedDB for anything large, which today means
-   means uploaded wallpapers, which would blow the storage quota as base64.
+   uploaded wallpapers, since they would blow the storage quota as base64.
    ========================================================================== */
 import { api, has } from './browser';
 

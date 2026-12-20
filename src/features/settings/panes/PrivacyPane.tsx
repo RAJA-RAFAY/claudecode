@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { clearIconCache, iconCacheSize } from '@/lib/favicons';
 import { AlertTriangle, RotateCcw } from 'lucide-react';
 import { useSettings } from '@/store/settings';
 import { Group, Row } from '../Row';
@@ -40,6 +41,11 @@ export function PrivacyPane() {
   const { settings, update, reset } = useSettings();
   const [state, setState] = useState<Record<string, boolean>>({});
   const [confirmReset, setConfirmReset] = useState(false);
+  const [iconCount, setIconCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    void iconCacheSize().then(setIconCount);
+  }, [settings.siteIconsFromSite]);
 
   const refresh = useCallback(async () => {
     const entries = await Promise.all(
@@ -103,6 +109,33 @@ export function PrivacyPane() {
           sub="Off by default. When on, what you type goes to the search engine you chose, exactly as it would in the address bar."
         >
           <span className="st-badge">{settings.search.suggestions ? 'On' : 'Off'}</span>
+        </Row>
+        <Row
+          title="Site icons from each site"
+          sub={
+            iconCount === null
+              ? 'Asks each site for its own icon, so tiles show the real thing rather than a letter. The request goes to that site and to no one else; there is no third-party icon service. Each site is asked once and the answer is remembered.'
+              : `Asks each site for its own icon, so tiles show the real thing rather than a letter. The request goes to that site and to no one else; there is no third-party icon service. ${iconCount} ${iconCount === 1 ? 'site is' : 'sites are'} remembered.`
+          }
+        >
+          <div className="st-actions">
+            {iconCount ? (
+              <button
+                type="button"
+                className="btn btn--sm"
+                onClick={() => {
+                  void clearIconCache().then(() => setIconCount(0));
+                }}
+              >
+                Forget
+              </button>
+            ) : null}
+            <Switch
+              checked={settings.siteIconsFromSite}
+              onChange={(v) => update({ siteIconsFromSite: v })}
+              label="Site icons from each site"
+            />
+          </div>
         </Row>
       </Group>
 

@@ -74,7 +74,11 @@
 .wx-hour-label { font-size: var(--fs-11); font-weight: var(--fw-medium); color: var(--text-3); }
 .wx-hour-temp { font-size: var(--fs-13); font-weight: var(--fw-medium); }
 .wx-picker { display: flex; flex-direction: column; gap: var(--s-2); }
-.wx-results { max-block-size: 150px; overflow-y: auto; }
+.wx-results { max-block-size: 150px; overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch; }
 .wx-note { font-size: var(--fs-11); color: var(--text-3); line-height: 1.4; }
 
 /* ---- Calendar ---------------------------------------------------------- */

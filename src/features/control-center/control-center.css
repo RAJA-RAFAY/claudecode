@@ -9,6 +9,10 @@
   inline-size: 330px;
   max-block-size: calc(100vh - 80px);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
   padding: var(--s-3);
   border-radius: var(--r-2xl);
   display: flex;

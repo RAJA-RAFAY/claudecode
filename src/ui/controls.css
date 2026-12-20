@@ -302,26 +302,115 @@
   margin: 0 0 var(--s-2) var(--s-1);
 }
 
-/* ---- Site tile --------------------------------------------------------- */
+/* ---- Site tile ---------------------------------------------------------
+   Built like a macOS app icon rather than a rounded div: a true superellipse
+   silhouette, a rim that is brighter at the top than the bottom, a specular
+   wash across the upper-left, and a shadow that places it above the surface.
+
+   The squircle is a mask, not a border-radius. A radius is a quarter circle
+   and meets the straight edge with a visible change in curvature; the
+   superellipse below is the continuous curve Apple uses, and at tile size the
+   difference is the whole reason their icons look settled.                 */
 .tile {
+  --squircle: url("data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'><path%20d='M100.00%2050.00L99.96%2066.80L99.83%2072.14L99.61%2076.01L99.31%2079.12L98.92%2081.75L98.44%2084.05L97.87%2086.08L97.20%2087.89L96.44%2089.52L95.58%2091.00L94.61%2092.33L93.53%2093.53L92.33%2094.61L91.00%2095.58L89.52%2096.44L87.89%2097.20L86.08%2097.87L84.05%2098.44L81.75%2098.92L79.12%2099.31L76.01%2099.61L72.14%2099.83L66.80%2099.96L50.00%20100.00L33.20%2099.96L27.86%2099.83L23.99%2099.61L20.88%2099.31L18.25%2098.92L15.95%2098.44L13.92%2097.87L12.11%2097.20L10.48%2096.44L9.00%2095.58L7.67%2094.61L6.47%2093.53L5.39%2092.33L4.42%2091.00L3.56%2089.52L2.80%2087.89L2.13%2086.08L1.56%2084.05L1.08%2081.75L0.69%2079.12L0.39%2076.01L0.17%2072.14L0.04%2066.80L0.00%2050.00L0.04%2033.20L0.17%2027.86L0.39%2023.99L0.69%2020.88L1.08%2018.25L1.56%2015.95L2.13%2013.92L2.80%2012.11L3.56%2010.48L4.42%209.00L5.39%207.67L6.47%206.47L7.67%205.39L9.00%204.42L10.48%203.56L12.11%202.80L13.92%202.13L15.95%201.56L18.25%201.08L20.88%200.69L23.99%200.39L27.86%200.17L33.20%200.04L50.00%200.00L66.80%200.04L72.14%200.17L76.01%200.39L79.12%200.69L81.75%201.08L84.05%201.56L86.08%202.13L87.89%202.80L89.52%203.56L91.00%204.42L92.33%205.39L93.53%206.47L94.61%207.67L95.58%209.00L96.44%2010.48L97.20%2012.11L97.87%2013.92L98.44%2015.95L98.92%2018.25L99.31%2020.88L99.61%2023.99L99.83%2027.86L99.96%2033.20Z'/></svg>");
+  position: relative;
   display: grid;
   place-items: center;
   flex: none;
   overflow: hidden;
   background: var(--fill-1);
-  box-shadow: inset 0 0 0 0.5px var(--sep), 0 1px 2px rgba(0, 0, 0, 0.1);
+  -webkit-mask-image: var(--squircle);
+  mask-image: var(--squircle);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.16))
+          drop-shadow(0 3px 8px rgba(0, 0, 0, 0.14));
+  transition:
+    transform var(--t-base) var(--ease-out),
+    filter var(--t-base) var(--ease-out);
 }
-.tile img { object-fit: contain; }
+
+/* The rim and the sheen. Masked elements cannot carry a box-shadow that reads
+   on the outside, so the rim is drawn inside as a ring instead. */
+.tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.38) 0%,
+      rgba(255, 255, 255, 0) 42%),
+    radial-gradient(130% 90% at 18% -12%,
+      rgba(255, 255, 255, 0.3) 0%,
+      rgba(255, 255, 255, 0.06) 36%,
+      rgba(255, 255, 255, 0) 62%);
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.22),
+    inset 0 -0.5px 0 rgba(0, 0, 0, 0.08);
+}
+[data-theme='dark'] .tile::after {
+  background:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0) 44%),
+    radial-gradient(130% 90% at 18% -12%,
+      rgba(255, 255, 255, 0.2) 0%,
+      rgba(255, 255, 255, 0.04) 38%,
+      rgba(255, 255, 255, 0) 64%);
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.14),
+    inset 0 -0.5px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* The icon itself. It fades in rather than appearing, and a full-bleed app
+   icon fills the silhouette while a small favicon stays centred. */
+.tile img {
+  object-fit: contain;
+  opacity: 0;
+  transform: scale(0.88);
+  transition:
+    opacity var(--t-slow) var(--ease-out),
+    transform var(--t-slow) var(--ease-spring);
+}
+.tile img.is-in { opacity: 1; transform: none; }
+.tile img.is-full {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* The monogram, under the icon, so a tile is never momentarily blank. */
+.tile-under {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: opacity var(--t-slow) var(--ease-out);
+}
+
 .tile--mono {
   color: #fff;
   font-family: var(--font-display);
   font-weight: var(--fw-semibold);
   letter-spacing: 0;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    inset 0 0 0 0.5px rgba(0, 0, 0, 0.1),
-    0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+/* Hover and press belong to whatever is holding the tile, so the lift reads as
+   the control moving rather than the picture inside it. */
+:where(a, button):hover > .tile { transform: translateY(-1px) scale(1.035); }
+:where(a, button):active > .tile {
+  transform: translateY(0) scale(0.965);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
+  transition-duration: var(--t-fast);
 }
 
 /* ---- Shared widget / panel atoms ---------------------------------------
@@ -351,3 +440,36 @@
 .perm-icon { color: var(--text-3); }
 .perm-text { font-size: var(--fs-12); color: var(--text-2); line-height: 1.4; max-inline-size: 30ch; }
 
+
+/* ---- Hover and focus weighting -----------------------------------------
+   macOS controls answer the pointer quickly and let go slowly. An equal
+   transition in both directions is what makes a web control feel like a web
+   control: it arrives and departs at the same speed, which nothing physical
+   does. So the default here is the unhurried release, and :hover overrides it
+   with the brisk arrival.
+
+   Only inside `@media (hover: hover)`, because on a touch or pen device the
+   hover state is entered on tap and a slow release reads as lag.         */
+@media (hover: hover) {
+  :where(.btn, .iconbtn, .menu-item, .seg-option, .st-nav-item, .sc-link, .tile) {
+    transition-duration: var(--t-base);
+    transition-timing-function: var(--ease-out);
+  }
+  :where(.btn, .iconbtn, .menu-item, .seg-option, .st-nav-item, .sc-link, .tile):hover {
+    transition-duration: var(--t-fast);
+  }
+  /* A press beats both: it should feel instant under the finger. */
+  :where(.btn, .iconbtn, .seg-option, .sc-link):active {
+    transition-duration: 70ms;
+  }
+}
+
+/* Focus rings grow rather than snap on, which keeps keyboard navigation
+   legible without it flashing. They are never animated away, so the ring
+   disappears the instant focus moves and cannot trail behind the caret. */
+:where(.btn, .iconbtn, .field, .sc-link, .seg-option, .st-nav-item, .switch, .slider) {
+  transition-property: background-color, color, box-shadow, transform, filter, opacity;
+}
+:where(.btn, .iconbtn, .field, .sc-link, .seg-option, .st-nav-item):focus-visible {
+  transition-duration: var(--t-fast);
+}

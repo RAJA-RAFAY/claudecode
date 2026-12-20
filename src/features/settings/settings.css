@@ -24,7 +24,11 @@
 }
 .st-side-head { block-size: 24px; display: flex; align-items: center; }
 .st-search { margin-block-end: var(--s-1); }
-.st-nav { display: flex; flex-direction: column; gap: 1px; overflow-y: auto; }
+.st-nav { display: flex; flex-direction: column; gap: 1px; overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch; }
 .st-nav-item {
   display: flex;
   align-items: center;

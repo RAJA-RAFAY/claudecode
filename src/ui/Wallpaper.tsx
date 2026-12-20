@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useSettings } from '@/store/settings';
 import { wallpaperById } from '@/lib/wallpapers';
 import { blobs } from '@/lib/storage';
@@ -50,14 +50,23 @@ export function Wallpaper() {
 
   return (
     <div className="wp" aria-hidden="true">
-      <motion.div
-        key={wallpaper.kind === 'custom' ? customUrl ?? 'custom' : wallpaper.id}
-        className="wp-layer"
-        style={{ background, filter: wallpaperBlur ? `blur(${wallpaperBlur}px)` : undefined }}
-        initial={{ opacity: 0, scale: 1.04 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-      />
+      {/* A real crossfade: the outgoing wallpaper is held in the tree until the
+          incoming one has faded up over it. Swapping the element outright left
+          a blink of bare page between the two. */}
+      <AnimatePresence initial={false}>
+        <motion.div
+          key={wallpaper.kind === 'custom' ? customUrl ?? 'custom' : wallpaper.id}
+          className="wp-layer"
+          style={{ background, filter: wallpaperBlur ? `blur(${wallpaperBlur}px)` : undefined }}
+          initial={{ opacity: 0, scale: 1.045 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{
+            opacity: { duration: 0.62, ease: [0.22, 1, 0.36, 1] },
+            scale: { duration: 1.1, ease: [0.22, 1, 0.36, 1] },
+          }}
+        />
+      </AnimatePresence>
       {drift && (
         <motion.div
           className="wp-drift"

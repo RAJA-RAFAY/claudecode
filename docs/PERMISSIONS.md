@@ -32,8 +32,8 @@ explanation and an **Allow** button, and everything else carries on.
 
 ## Network
 
-GlassOS makes **no** network requests by default. There are exactly two it can
-ever make, both opt-in and both visible in Settings → Privacy.
+Three kinds of outbound request exist, all visible in Settings → Privacy, and
+each one switchable off there.
 
 ### Weather, via Open-Meteo
 
@@ -66,14 +66,39 @@ it, exactly what the browser's own address bar does with suggestions enabled.
 - Turn it off and the search field makes no requests at all. Nothing is sent
   anywhere until you press Return.
 
+### Site icons, from each site
+
+On by default, because a tile showing a letter does not look like the site it
+points at.
+
+For each site you have a tile for, GlassOS asks that site for its own icon,
+trying `apple-touch-icon.png` first, since it is the sharp one, and falling back
+to `favicon.svg` and `favicon.ico`.
+
+- The request goes to **that site and nowhere else.** No third-party favicon
+  service is involved at any point. Such a service would receive the full list
+  of sites you have pinned, which is the thing actually worth avoiding.
+- Each site is asked **once**, and the answer is remembered for 30 days, so
+  opening a new tab makes no requests at all after the first time.
+- The probe is an `<img>` load, not `fetch`, so it carries no custom headers and
+  needs no host permission.
+- Failures are remembered too, for 3 days, so a site without an icon is not
+  re-asked on every new tab.
+- Settings → Privacy shows how many sites are remembered and has a **Forget**
+  button that empties the list.
+
+Switch it off and tiles fall back to the browser's cached favicon where the
+`favicon` permission allows, and to a tinted monogram otherwise. Both are
+entirely local.
+
 ## What GlassOS does not do
 
 - **No content scripts.** The manifest declares none, so GlassOS runs no code on
   any page you visit and cannot see, read or alter them.
 - **No analytics, telemetry, crash reporting or usage counting.** None.
 - **No third-party favicon service.** Those services receive a list of every
-  site you have a tile for. GlassOS uses the browser's own cache where it can
-  and draws a monogram where it cannot.
+  site you have a tile for. GlassOS asks each site directly, uses the browser's
+  own cache, or draws a monogram. It never routes icons through anyone else.
 - **No remote code.** Everything executed is in the package you installed.
 - **No `<all_urls>`, no `tabs` permission.** The side panel reads the current
   tab's title and URL through `tabs.query`, which needs no permission for the
